@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXRA – Client Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="Nexra icon.png">
+
+</head>
+<body>
+
+<div class="overlay" id="overlay">
+  <div class="success-box">
+    <div class="check-circle">&#10003;</div>
+    <h3>Registration Complete!</h3>
+    <p>Thank you, <span class="name-hl" id="successName"></span>!<br>
+    Your details have been successfully submitted to<br>
+    <strong>NEXRA</strong>. Our team will contact you shortly.</p>
+    <button class="ok-btn" onclick="closeSuccess()">&#10003;&nbsp; Done</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo-row">
+    <div class="logo-icon">
+      <svg width="46" height="46" viewBox="0 0 60 60" fill="none">
+        <circle cx="32" cy="12" r="5" fill="#3cba3c"/>
+        <path d="M18 42 Q16 30 24 24 Q28 20 32 22" stroke="#3cba3c" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M32 22 Q36 24 34 30 Q32 36 28 40" stroke="#3cba3c" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <polygon points="35,26 39,22 43,26 39,30" fill="#222" opacity="0.8"/>
+        <polygon points="37,34 41,30 45,34 41,38" fill="#222" opacity="0.5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand">NEX<span>RA</span></div>
+      <div class="brand-sub">Next-Generation Technology &amp; Innovation</div>
+    </div>
+  </div>
+  <div class="badge">&#9654; Client Registration</div>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Register with <em>NEXRA</em></h1>
+    <p>Complete the form below to begin your journey with next-generation technology solutions.</p>
+  </div>
+  <div class="hero-pills">
+    <div class="pill"><span>&#9889;</span> Fast Onboarding</div>
+    <div class="pill"><span>&#128274;</span> Secure & Private</div>
+    <div class="pill"><span>&#127775;</span> Premium Support</div>
+  </div>
+</div>
+
+<div class="steps-bar">
+  <div class="step active" id="step1"><div class="step-circle">1</div><div class="step-lbl">Personal</div></div>
+  <div class="step" id="step2"><div class="step-circle">2</div><div class="step-lbl">Company</div></div>
+  <div class="step" id="step3"><div class="step-circle">&#10003;</div><div class="step-lbl">Done</div></div>
+</div>
+
+<div class="page-body">
+  <div class="form-card">
+    <div class="card-top">
+      <div class="card-top-icon">&#128203;</div>
+      <div>
+        <h2>Client Registration Form</h2>
+        <p>All fields marked with * are required</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="sec">Personal Information</div>
+      <div class="grid">
+
+        <div class="field" id="f-fname">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" id="fname" placeholder="John" autocomplete="given-name" oninput="liveOk('fname','f-fname',function(v){return v.length>0;})">
+          <div class="err">First name is required</div>
+        </div>
+
+        <div class="field" id="f-lname">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" id="lname" placeholder="Doe" autocomplete="family-name" oninput="liveOk('lname','f-lname',function(v){return v.length>0;})">
+          <div class="err">Last name is required</div>
+        </div>
+
+        <div class="field" id="f-email">
+          <label>Email Address <span class="req">*</span></label>
+          <div class="inp-wrap"><span class="ico">&#9993;</span>
+            <input type="email" id="email" placeholder="john@example.com" autocomplete="email" oninput="liveOk('email','f-email',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);})">
+          </div>
+          <div class="err">Valid email address is required</div>
+        </div>
+
+        <div class="field" id="f-phone">
+          <label>Phone Number <span class="req">*</span></label>
+          <div class="inp-wrap"><span class="ico">&#128222;</span>
+            <input type="tel" id="phone" placeholder="+94 77 000 0000" autocomplete="tel" oninput="liveOk('phone','f-phone',function(v){return v.length>=7;})">
+          </div>
+          <div class="err">Valid phone number is required</div>
+        </div>
+
+        <div class="field s2">
+          <label>Address</label>
+          <input type="text" id="address" placeholder="123 Main Street, Colombo, Sri Lanka" autocomplete="street-address">
+        </div>
+
+      </div>
+
+      <div class="div"></div>
+
+      <div class="sec">Company Information</div>
+      <div class="grid">
+
+        <div class="field" id="f-company">
+          <label>Company Name <span class="req">*</span></label>
+          <input type="text" id="company" placeholder="Acme Corp" autocomplete="organization" oninput="liveOk('company','f-company',function(v){return v.length>0;})">
+          <div class="err">Company name is required</div>
+        </div>
+
+        <div class="field">
+          <label>Your Role / Title</label>
+          <input type="text" id="role" placeholder="CEO, Manager, Developer...">
+        </div>
+
+        <div class="field" id="f-service">
+          <label>Service Required <span class="req">*</span></label>
+          <select id="service" onchange="liveOk('service','f-service',function(v){return v.length>0;})">
+            <option value="">-- Select a Service --</option>
+            <option>AI &amp; Machine Learning</option>
+            <option>Web Development</option>
+            <option>Mobile App Development</option>
+            <option>Cloud Solutions</option>
+            <option>Cybersecurity</option>
+            <option>Digital Transformation</option>
+            <option>IT Consulting</option>
+            <option>Data Analytics</option>
+            <option>Other</option>
+          </select>
+          <div class="err">Please select a service</div>
+        </div>
+
+        <div class="field">
+          <label>Preferred Contact Method</label>
+          <select id="contact">
+            <option value="">-- Select --</option>
+            <option>Email</option>
+            <option>Phone Call</option>
+            <option>WhatsApp</option>
+            <option>Video Call (Zoom / Meet)</option>
+          </select>
+        </div>
+
+        <div class="field s2">
+          <label>Project Notes / Requirements</label>
+          <textarea id="notes" placeholder="Tell us about your project or what you need from NEXRA..."></textarea>
+        </div>
+
+      </div>
+
+      <div class="div"></div>
+
+      <div class="sec">How Did You Find Us?</div>
+      <div class="grid">
+
+        <div class="field">
+          <label>How did you hear about us?</label>
+          <select id="source">
+            <option value="">-- Select --</option>
+            <option>Google Search</option>
+            <option>Social Media</option>
+            <option>Referral / Friend</option>
+            <option>LinkedIn</option>
+            <option>Email / Newsletter</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Referral Code <span style="font-size:0.58rem;color:#888;font-weight:400;letter-spacing:0;text-transform:none;">(optional)</span></label>
+          <div class="ref-wrap"><span class="ico">&#127903;</span>
+            <input type="text" id="referral" placeholder="e.g. NEXRA-ABC123" maxlength="30" oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div class="ref-hint">&#128161; Enter the referral code given by your contact or NEXRA partner</div>
+        </div>
+
+      </div>
+
+      <div class="div"></div>
+
+      <div class="terms">
+        <input type="checkbox" id="terms">
+        <p>I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a> of NEXRA — Next-Generation Technology &amp; Innovation. I consent to my personal data being used for service delivery and communication purposes.</p>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">&#9654;&nbsp;&nbsp;Submit Registration</button>
+
+      <div class="trust">
+        <div class="trust-item"><span>&#128274;</span> SSL Secured</div>
+        <div class="trust-item"><span>&#128737;</span> Data Protected</div>
+        <div class="trust-item"><span>&#128231;</span> No Spam Ever</div>
+        <div class="trust-item"><span>&#9889;</span> Fast Response</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 <b>NEXRA</b> — Next-Generation Technology &amp; Innovation &nbsp;|&nbsp; All Rights Reserved</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
